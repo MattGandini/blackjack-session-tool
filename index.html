@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blackjack Session Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Blackjack Session Tool</h1>
+        <p class="subtitle">
+          Imposta il tuo piano di gioco e lascia che sia la logica, non l’istinto, a decidere.
+        </p>
+      </div>
+      <div class="badge">MVP v1.0</div>
+    </header>
+
+    <main class="app-main">
+      <!-- Sezione 1: Setup sessione -->
+      <section class="card">
+        <h2>1. Setup Sessione</h2>
+        <p class="section-note">
+          Definisci bankroll, budget di sessione e puntata fissa. Questo è il tuo perimetro: fuori da qui non si esce.
+        </p>
+
+        <div class="row">
+          <div>
+            <label>Bankroll totale (€)</label>
+            <input type="number" id="bankroll" step="0.01" value="50" />
+          </div>
+          <div>
+            <label>Budget sessione (€)</label>
+            <input type="number" id="sessionBudget" step="0.01" value="10" />
+          </div>
+          <div>
+            <label>Puntata fissa per mano (€)</label>
+            <input type="number" id="betSize" step="0.01" value="1" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Stop loss sessione (€)</label>
+            <input type="number" id="stopLoss" step="0.01" value="-10" />
+          </div>
+          <div>
+            <label>Target vincita sessione (€)</label>
+            <input type="number" id="winTarget" step="0.01" value="8" />
+          </div>
+        </div>
+
+        <button id="saveSetupBtn" class="btn btn-primary" style="margin-top: 12px">
+          Salva setup
+        </button>
+
+        <div id="sessionSummary" class="output small"></div>
+      </section>
+
+      <!-- Sezione 2: Assistente basic strategy -->
+      <section class="card">
+        <h2>2. Assistente Basic Strategy</h2>
+        <p class="section-note">
+          Regole: multi-deck, banco sta su 17 (anche soft), double dopo split consentito, niente surrender.
+          Nessuna promessa di profitto: solo la giocata matematicamente corretta sul lungo periodo.
+        </p>
+
+        <label>
+          Le tue carte
+          <span class="hint">
+            (separate da virgola, es: <code>A,8</code> oppure <code>10,6,5</code>)
+          </span>
+        </label>
+        <input type="text" id="playerCards" placeholder="Es. A,8 o 10,6" />
+
+        <label style="margin-top: 10px;">Carta scoperta del banco</label>
+        <select id="dealerCard">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="J">J</option>
+          <option value="Q">Q</option>
+          <option value="K">K</option>
+          <option value="A">A</option>
+        </select>
+
+        <div class="button-row">
+          <button id="suggestBtn" class="btn btn-primary">Suggerisci mossa</button>
+          <button id="newHandBtn" type="button" class="btn btn-ghost">Nuova mano</button>
+        </div>
+
+        <div id="actionOutput" class="output"></div>
+      </section>
+
+      <!-- Sezione 3: Stato sessione live -->
+      <section class="card">
+        <h2>3. Stato sessione live</h2>
+        <p class="section-note">
+          Traccia il risultato della sessione in unità (puntata fissa). Ogni mano finita: aggiorna con i pulsanti.
+        </p>
+
+        <div class="session-row">
+          <div class="session-stat">
+            <span class="label">P&amp;L sessione</span>
+            <div class="session-pnl" id="sessionPnlValue">0.00€</div>
+          </div>
+          <div class="session-stat">
+            <span class="label">Limiti</span>
+            <div class="session-limits" id="sessionLimitsText">
+              Stop: -10.00€ / Target: +8.00€
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="sessionProgressBar"></div>
+          </div>
+          <div class="progress-scale">
+            <span id="progressMinLabel">-10€</span>
+            <span>0€</span>
+            <span id="progressMaxLabel">+8€</span>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button class="btn btn-primary" id="btnWin">Segna vittoria (+1 unità)</button>
+          <button class="btn btn-ghost" id="btnLoss">Segna sconfitta (−1 unità)</button>
+          <button class="btn btn-ghost" id="btnPush">Push (0)</button>
+          <button class="btn btn-ghost" id="btnResetSession">Reset sessione</button>
+        </div>
+
+        <p class="small">
+          “Unità” = puntata fissa attuale. Se una mano vale di più (es. raddoppio, blackjack, split),
+          puoi cliccare il pulsante più volte per avvicinarti al risultato reale.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Blackjack Session Tool · logica &gt; istinto</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
